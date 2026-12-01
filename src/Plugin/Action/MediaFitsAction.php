@@ -24,8 +24,7 @@ class MediaFitsAction extends ActionBase {
    */
   public function access($media, ?AccountInterface $account = NULL, $return_as_object = FALSE) {
     /** @var \Drupal\file\MediaInterface $file */
-    $access = $media->access('update', $account, TRUE)
-      ->andIf($media->access('edit', $account, TRUE));
+    $access = $media->access('update', $account, TRUE);
     return $return_as_object ? $access : $access->isAllowed();
   }
 
