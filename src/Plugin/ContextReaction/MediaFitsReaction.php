@@ -78,6 +78,7 @@ class MediaFitsReaction extends ContextReactionPluginBase implements ContainerFa
    */
   public function buildConfigurationForm(array $form, FormStateInterface $form_state) {
     $actions = $this->actionStorage->loadMultiple($this->actionIds);
+    $options = [];
     foreach ($actions as $action) {
       $options[ucfirst($action->getType())][$action->id()] = $action->label();
     }
