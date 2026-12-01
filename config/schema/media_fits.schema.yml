@@ -1,0 +1,40 @@
+media_fits.fitsconfig:
+  type: config_object
+  label: 'Fits for Media settings'
+  mapping:
+    fits-method:
+      type: string
+      label: 'FITS method: remote (web service) or local (command line)'
+    fits-server-url:
+      type: string
+      label: 'FITS web service URL'
+    fits-server-endpoint:
+      type: string
+      label: 'FITS web service endpoint (unused)'
+    fits-path:
+      type: string
+      label: 'FITS command'
+    fits-advancedqueue_id:
+      type: string
+      label: 'Advanced queue'
+    aqj-max-retries:
+      type: integer
+      label: 'Number of retries'
+    aqj-retry_delay:
+      type: integer
+      label: 'Retry delay (in seconds)'
+    fits-extract-ingesting:
+      type: integer
+      label: 'Extract FITS when a media item is created'
+
+action.configuration.media_fits_action:
+  type: action_configuration_default
+  label: 'FITS - Generate and Extract Technical metadata for Media'
+
+reaction.plugin.media_fits_reaction:
+  type: reaction.plugin
+  label: 'File Extract Metadata Reaction (FITS)'
+  mapping:
+    actions:
+      type: string
+      label: 'Action'
