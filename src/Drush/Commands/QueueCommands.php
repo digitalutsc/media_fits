@@ -69,7 +69,7 @@ class QueueCommands extends DrushCommands {
       $csv_file = $options['csv'];
       if (($handle = fopen($csv_file, 'r')) !== FALSE) {
         $row_count = 0;
-        while (($data = fgetcsv($handle)) !== FALSE) {
+        while (($data = fgetcsv($handle, NULL, ',', '"', '\\')) !== FALSE) {
           // Skip header row.
           if ($row_count === 0) {
             $row_count++;
