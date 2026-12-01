@@ -210,7 +210,7 @@ class MediaFitsJob extends JobTypeBase {
       try {
         $fits_path = $config->get("fits-path");
         $file_path = \Drupal::service('file_system')->realpath($file->getFileUri());
-        $cmd = $fits_path . " -i '" . $file_path . "'";
+        $cmd = $fits_path . " -i " . escapeshellarg($file_path);
 
         // Set env LANG for file name in multiple languages.
         putenv('LANG=en_US.UTF-8');
