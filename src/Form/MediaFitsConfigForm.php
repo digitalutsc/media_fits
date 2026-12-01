@@ -188,13 +188,15 @@ class MediaFitsConfigForm extends ConfigFormBase {
     $configFactory = $this->configFactory->getEditable('media_fits.fitsconfig');
     $configFactory->set("fits-method", $form_state->getValues()['method']);
 
+    // The field of the chosen method is only on the form once that method is
+    // saved (or after the AJAX refresh), so it may not have been submitted.
     if ($form_state->getValues()['method'] === "local") {
-      $configFactory->set("fits-path", $form_state->getValues()['fits-path']);
+      $configFactory->set("fits-path", $form_state->getValue('fits-path'));
       $configFactory->set("fits-server-url", "");
       $configFactory->set("fits-server-endpoint", "");
     }
     else {
-      $configFactory->set("fits-server-url", $form_state->getValues()['server-url']);
+      $configFactory->set("fits-server-url", $form_state->getValue('server-url'));
       $configFactory->set("fits-path", "");
     }
 
