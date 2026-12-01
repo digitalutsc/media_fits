@@ -86,7 +86,12 @@ class MediaFitsJob extends JobTypeBase {
     $report .= "Get Fits XML: " . $fits_result['message'] . "\n";
     $fits_xml = $fits_result['output'];
 
+    // Output that isn't XML (empty, truncated) is reported below: keep
+    // libxml's parser errors out of the PHP log.
+    $use_errors = libxml_use_internal_errors(TRUE);
     $fits = simplexml_load_string($fits_xml);
+    libxml_clear_errors();
+    libxml_use_internal_errors($use_errors);
     $fit_json = json_encode($fits);
 
     if (json_last_error() == JSON_ERROR_NONE && $fit_json !== "false") {
