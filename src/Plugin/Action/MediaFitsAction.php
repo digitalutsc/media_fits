@@ -47,6 +47,14 @@ class MediaFitsAction extends ActionBase {
     $job = Job::create('media_fits_job', $payload);
     if ($job instanceof Job) {
       $q = Queue::load($config->get("fits-advancedqueue_id"));
+      if (!$q) {
+        // A queue deleted after it was chosen in the settings.
+        \Drupal::logger('media_fits')->error('The FITS queue %queue does not exist: %media was not queued for FITS.', [
+          '%queue' => $config->get("fits-advancedqueue_id"),
+          '%media' => $media->getName(),
+        ]);
+        return;
+      }
       $q->enqueueJob($job);
     }
   }
