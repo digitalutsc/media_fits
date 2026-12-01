@@ -1,6 +1,6 @@
 <?php
 
-namespace Drupal\Tests\islandora_lite_fits\Functional;
+namespace Drupal\Tests\media_fits\Functional;
 
 use Drupal\Core\Url;
 use Drupal\Tests\BrowserTestBase;
@@ -9,7 +9,7 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 /**
  * Simple test to ensure that main page loads with module enabled.
  *
- * @group islandora_lite_fits
+ * @group media_fits
  */
 #[RunTestsInSeparateProcesses]
 class LoadTest extends BrowserTestBase {
@@ -29,12 +29,6 @@ class LoadTest extends BrowserTestBase {
    * @var string
    */
   protected $defaultTheme = 'stark';
-
-  /**
-   * {@inheritdoc}
-   */
-  // phpcs:ignore -- Do not disable strict config schema checking in tests.
-  protected $strictConfigSchema = FALSE;
 
   /**
    * A user with permission to administer site configuration.
