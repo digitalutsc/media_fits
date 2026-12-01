@@ -10,6 +10,7 @@ use Drupal\advancedqueue\Plugin\AdvancedQueue\JobType\JobTypeBase;
 use GuzzleHttp\Client;
 use Drupal\advancedqueue\JobResult;
 use GuzzleHttp\Psr7\Stream;
+use GuzzleHttp\Psr7\Utils;
 
 /**
  * Fits Job definition.
@@ -181,7 +182,8 @@ class MediaFitsJob extends JobTypeBase {
           'base_uri' => $config->get("fits-server-url"),
         ];
         $client = new Client($options);
-        $fileStream = new Stream(fopen($file->getFileUri(), 'r'));
+        // A file missing from disk throws instead of raising a warning.
+        $fileStream = new Stream(Utils::tryFopen($file->getFileUri(), 'r'));
         $response = $client->post($config->get("fits-server-url"), [
           'multipart' => [
             [
