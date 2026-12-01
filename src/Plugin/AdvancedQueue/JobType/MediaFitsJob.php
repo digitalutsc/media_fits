@@ -214,7 +214,7 @@ class MediaFitsJob extends JobTypeBase {
 
         // Set env LANG for file name in multiple languages.
         putenv('LANG=en_US.UTF-8');
-        $xml = `$cmd`;
+        $xml = shell_exec($cmd);
 
         if (isset($xml)) {
           return [
