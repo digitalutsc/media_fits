@@ -10,6 +10,7 @@ use Drupal\advancedqueue\Plugin\AdvancedQueue\JobType\JobTypeBase;
 use GuzzleHttp\Client;
 use Drupal\advancedqueue\JobResult;
 use GuzzleHttp\Psr7\Stream;
+use GuzzleHttp\Psr7\Utils;
 
 /**
  * Fits Job definition.
@@ -86,7 +87,12 @@ class MediaFitsJob extends JobTypeBase {
     $report .= "Get Fits XML: " . $fits_result['message'] . "\n";
     $fits_xml = $fits_result['output'];
 
+    // Output that isn't XML (empty, truncated) is reported below: keep
+    // libxml's parser errors out of the PHP log.
+    $use_errors = libxml_use_internal_errors(TRUE);
     $fits = simplexml_load_string($fits_xml);
+    libxml_clear_errors();
+    libxml_use_internal_errors($use_errors);
     $fit_json = json_encode($fits);
 
     if (json_last_error() == JSON_ERROR_NONE && $fit_json !== "false") {
@@ -176,7 +182,8 @@ class MediaFitsJob extends JobTypeBase {
           'base_uri' => $config->get("fits-server-url"),
         ];
         $client = new Client($options);
-        $fileStream = new Stream(fopen($file->getFileUri(), 'r'));
+        // A file missing from disk throws instead of raising a warning.
+        $fileStream = new Stream(Utils::tryFopen($file->getFileUri(), 'r'));
         $response = $client->post($config->get("fits-server-url"), [
           'multipart' => [
             [
@@ -210,11 +217,11 @@ class MediaFitsJob extends JobTypeBase {
       try {
         $fits_path = $config->get("fits-path");
         $file_path = \Drupal::service('file_system')->realpath($file->getFileUri());
-        $cmd = $fits_path . " -i '" . $file_path . "'";
+        $cmd = $fits_path . " -i " . escapeshellarg($file_path);
 
         // Set env LANG for file name in multiple languages.
         putenv('LANG=en_US.UTF-8');
-        $xml = `$cmd`;
+        $xml = shell_exec($cmd);
 
         if (isset($xml)) {
           return [
